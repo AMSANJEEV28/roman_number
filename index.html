@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roman Quest - Discover Roman Numerals Through Movement</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Bar: Goal, Coins, Stars, Progress -->
+    <header class="top-bar">
+        <div class="goal-card">
+            <span class="goal-icon">🎯</span>
+            <span class="goal-text">Reach Number</span>
+            <span class="goal-number" id="goalNumber">3</span>
+        </div>
+        <div class="position-card">
+            <span class="position-icon">📍</span>
+            <span class="position-text">Position</span>
+            <span class="position-number" id="currentPosition">0</span>
+        </div>
+        <div class="stats">
+            <div class="stat" data-tooltip="Coins earned by successfully completing challenges.">
+                <span class="stat-icon">🪙</span>
+                <span class="stat-value" id="coins">0</span>
+            </div>
+            <div class="stat" data-tooltip="Stars earned for reaching the correct Roman numeral.">
+                <span class="stat-icon">⭐</span>
+                <span class="stat-value" id="stars">0</span>
+            </div>
+            <div class="stat" data-tooltip="Roman numeral and game rules you have discovered.">
+                <span class="stat-icon">📖</span>
+                <span class="stat-value" id="rulesDiscovered">0/14</span>
+            </div>
+        </div>
+        <button class="roll-dice-btn" id="rollDiceBtn">🎲 Roll Dice</button>
+    </header>
+
+    <!-- Main Game Area: Scrolling Road -->
+    <main class="game-area">
+        <div class="road-container" id="roadContainer">
+            <div class="road" id="road">
+                <!-- Numbers will be generated dynamically -->
+            </div>
+            <div class="start-marker" id="startMarker">
+                <div class="start-line"></div>
+                <div class="start-label">START</div>
+            </div>
+            <div class="explorer" id="explorer">
+                <div class="explorer-body">🚶</div>
+            </div>
+            <div class="landing-dust" id="landingDust"></div>
+            <div class="castle" id="castle">
+                <div class="castle-body">🏰</div>
+                <div class="castle-flag">🚩</div>
+            </div>
+        </div>
+        
+        <!-- Background Elements -->
+        <div class="trees" id="trees"></div>
+    </main>
+
+    <!-- King Popup -->
+    <div class="king-popup" id="kingPopup">
+        <div class="king-avatar">👑</div>
+        <div class="king-message" id="kingMessage"></div>
+        <button class="king-close" id="kingClose">Continue</button>
+    </div>
+
+    <!-- Discovery Popup -->
+    <div class="discovery-popup" id="discoveryPopup">
+        <div class="discovery-icon">✨</div>
+        <div class="discovery-text" id="discoveryText"></div>
+    </div>
+
+    <!-- Validation Popup -->
+    <div class="validation-popup" id="validationPopup">
+        <div class="validation-content">
+            <div class="validation-icon">⚠️</div>
+            <div class="validation-message" id="validationMessage"></div>
+            <button class="validation-close" id="validationClose">Try Again</button>
+        </div>
+    </div>
+
+    <!-- Victory Celebration -->
+    <div class="victory-overlay" id="victoryOverlay">
+        <div class="victory-effects" id="victoryEffects"></div>
+        <div class="victory-card">
+            <div class="victory-title">🎉 CONGRATULATIONS!</div>
+            <div class="victory-subtitle">You reached</div>
+            <div class="victory-roman" id="victoryRoman">XXIV</div>
+            <div class="victory-number" id="victoryNumber">= 24</div>
+            <div class="victory-stars">⭐⭐⭐</div>
+            <div class="victory-message">Amazing!</div>
+            <button class="victory-continue" id="victoryContinue">Continue</button>
+        </div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <footer class="controls">
+        <!-- Movement Stones -->
+        <div class="stones-container">
+            <button class="stone stone-i" id="stoneI" data-value="1">
+                <span class="stone-symbol">I</span>
+                <span class="stone-charges" id="chargesI">⭐⭐⭐</span>
+            </button>
+            <button class="stone stone-v" id="stoneV" data-value="5">
+                <span class="stone-symbol">V</span>
+                <span class="stone-charges" id="chargesV">⭐</span>
+            </button>
+            <button class="stone stone-x" id="stoneX" data-value="10">
+                <span class="stone-symbol">X</span>
+                <span class="stone-charges" id="chargesX">⭐⭐⭐</span>
+            </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-container">
+            <button class="action-btn reset" id="resetBtn">
+                <span class="action-icon">🔄</span>
+                <span class="action-label">Reset</span>
+            </button>
+            <button class="action-btn rulebook" id="rulebookBtn">
+                <span class="action-icon">📖</span>
+                <span class="action-label">Rule Book</span>
+            </button>
+        </div>
+
+        <!-- Roman Builder -->
+        <div class="roman-builder">
+            <div class="builder-label">Roman Builder</div>
+            <div class="builder-display" id="romanBuilder">
+                <span class="builder-placeholder">Move to build</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Rule Book Modal -->
+    <div class="modal" id="rulebookModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📖 Rule Book</h2>
+                <button class="modal-close" id="rulebookClose">✕</button>
+            </div>
+            <div class="rulebook-pages" id="rulebookPages">
+                <div class="rulebook-empty">Discover rules to unlock pages!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forward/Backward Choice Popup -->
+    <div class="choice-popup" id="choicePopup">
+        <div class="choice-content">
+            <h3>How should this I be used?</h3>
+            <div class="choice-buttons">
+                <button class="choice-btn forward" id="choiceForward">
+                    <span class="choice-icon">➡️</span>
+                    <span class="choice-label">Jump Forward (+1)</span>
+                </button>
+                <button class="choice-btn backward" id="choiceBackward">
+                    <span class="choice-icon">⬅️</span>
+                    <span class="choice-label">Jump Backward (-1)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Toggle -->
+    <button class="audio-toggle" id="audioToggle">🔊</button>
+
+    <footer class="game-credit">
+        © 2026 Roman Quest | Developed by AMSanjeev (Teach For India Fellow 2026–28)
+        </footer>
+
+    <script src="game.js"></script>
+</body>
+</html>
